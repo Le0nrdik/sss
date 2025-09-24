@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>RBX — лента воспоминаний</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ff9966, #ff5e62);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      color: white;
+      margin: 20px;
+    }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 800px;
+      padding-bottom: 50px;
+    }
+
+    .gallery img {
+      max-width: 90%;
+      border: 5px solid pink;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Полноэкранное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      padding-top: 50px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.9);
+    }
+
+    .modal img {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #bbb;
+    }
+#scrollTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    background-color: #ff6699;
+    color: white;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 50%;
+    transition: opacity 0.3s;
+  }
+
+  #scrollTopBtn:hover {
+    background-color: #ff3366;
+  }
+  </style>
+</head>
+<body>
+  <h1>RBX — лента воспоминаний</h1>
+  <div class="gallery">
+    <div class='photo'><img src='img/photo_10_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_11_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_12_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_13_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_14_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_15_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_16_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_17_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_18_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_19_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_1_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_20_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_21_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_22_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_23_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_24_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_25_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_26_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_27_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_28_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_29_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_2_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_30_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_31_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_32_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_33_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_34_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_35_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_36_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_37_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_38_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_39_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_3_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_40_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_41_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_42_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_43_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_44_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_45_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_46_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_47_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_48_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_49_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_4_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_50_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_51_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_52_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_53_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_54_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_55_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_56_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_57_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_58_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_59_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_5_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_60_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_61_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_62_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_63_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_64_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_6_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_7_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_8_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/photo_9_2025-09-23_22-22-48.jpg' alt=''></div>
+<div class='photo'><img src='img/Roblox VR Screenshot 2024.12.21 - 20.54.23.67.jpg' alt=''></div>
+<div class='photo'><img src='img/Roblox VR Screenshot 2024.12.21 - 20.54.30.17.jpg' alt=''></div>
+<div class='photo'><img src='img/Roblox VR Screenshot 2024.12.21 - 20.54.35.100.jpg' alt=''></div>
+<div class='photo'><img src='img/Roblox VR Screenshot 2025.03.01 - 21.20.08.70.jpg' alt=''></div>
+
+  </div>
+
+  <!-- Полноэкранное фото -->
+  <div id="myModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+  </div>
+
+  <script>
+    const modal = document.getElementById("myModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.getElementsByClassName("close")[0];
+
+    document.querySelectorAll(".gallery img").forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = img.src;
+      });
+    });
+
+    closeBtn.onclick = function() {
+      modal.style.display = "none";
+    }
+
+    modal.onclick = function(e) {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+<button id="scrollTopBtn" aria-label="Наверх">↑</button>
+</body>
+<script>
+  const toTopBtn = document.getElementById("scrollTopBtn");
+
+  // показываем кнопку при скролле
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 200) {
+      toTopBtn.style.display = "block";
+    } else {
+      toTopBtn.style.display = "none";
+    }
+  });
+
+  // плавный скролл вверх
+  toTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</html>
